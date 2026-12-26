@@ -85,6 +85,7 @@ export function Agendar() {
           Seu nome (opcional)
           <input
             type="text"
+            name="nome"
             value={nome}
             maxLength={60}
             autoComplete="given-name"

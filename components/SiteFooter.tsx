@@ -9,7 +9,7 @@ export function SiteFooter() {
           <p className={styles.wordmark}>Alva</p>
           <p className={styles.tagline}>Seu sorriso, cuidado por inteiro.</p>
           <p className={styles.meta}>
-            Odontologia contemporânea · atendimento particular com hora marcada
+            Odontologia contemporânea&nbsp;· atendimento particular com hora marcada
           </p>
         </div>
 
@@ -32,7 +32,7 @@ export function SiteFooter() {
 
         <div className={styles.col}>
           <p className={styles.colTitle}>Visitar</p>
-          <p>São Paulo · atendimento com hora marcada</p>
+          <p>São Paulo&nbsp;· atendimento com hora marcada</p>
           <Link href="#agendar" className={styles.ctaLine}>
             Agendar avaliação
           </Link>

@@ -59,8 +59,9 @@ const TRATAMENTOS: {
 export function Tratamentos() {
   return (
     <div className={styles.lista}>
-      {TRATAMENTOS.map((t) => (
-        <details key={t.motivo} className={styles.item} name="tratamentos">
+      {TRATAMENTOS.map((t, i) => (
+        // O primeiro começa aberto: mostra o que há dentro de cada linha.
+        <details key={t.motivo} className={styles.item} name="tratamentos" open={i === 0}>
           <summary className={styles.linha}>
             <h3 className={styles.nome}>{t.nome}</h3>
             <span className={styles.desc}>{t.desc}</span>

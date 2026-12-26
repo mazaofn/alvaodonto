@@ -67,8 +67,8 @@ export default function AlvaPage() {
               Um cuidado que começa <em>antes do sorriso.</em>
             </h1>
             <p className={styles.lead}>
-              Atendimento particular, planejamento preciso e tempo de verdade
-              para cada paciente — do primeiro olhar ao acompanhamento.
+              Clínica odontológica particular, com planejamento preciso e tempo de
+              verdade para cada paciente, do primeiro olhar ao acompanhamento.
             </p>
             <div className={styles.heroActions}>
               <Link href="#agendar" className={styles.btnDark}>
@@ -200,15 +200,17 @@ export default function AlvaPage() {
         aria-labelledby="percurso-title"
       >
         <div className="container">
-          <Reveal>
-            <h2 id="percurso-title" className={styles.h2Major}>
-              Uma linha contínua, do início ao retorno.
-            </h2>
-          </Reveal>
-          <p className={styles.standfirstNarrow}>
-            Nada aqui é avulso. Cada etapa se conecta à seguinte — e você
-            acompanha o fio inteiro.
-          </p>
+          <div className={styles.split}>
+            <Reveal>
+              <h2 id="percurso-title" className={styles.h2Major}>
+                Uma linha contínua, do início ao retorno.
+              </h2>
+            </Reveal>
+            <p className={styles.standfirst}>
+              Nada aqui é avulso. Cada etapa se conecta à seguinte — e você
+              acompanha o fio inteiro.
+            </p>
+          </div>
 
           <ol className={styles.journey}>
             {PERCURSO.map((s) => (
@@ -396,15 +398,17 @@ export default function AlvaPage() {
       <section className={styles.cta} id="agendar" aria-labelledby="agendar-title">
         <div className="container">
           <div className={styles.ctaPanel}>
-            <Reveal>
-              <h2 id="agendar-title" className={styles.ctaTitle}>
-                Comece por uma conversa.
-              </h2>
-            </Reveal>
-            <p className={styles.ctaBody}>
-              A avaliação é o primeiro passo de qualquer tratamento. Escolha
-              duas opções e a mensagem para a recepção sai pronta.
-            </p>
+            <div className={styles.ctaTopo}>
+              <Reveal>
+                <h2 id="agendar-title" className={styles.ctaTitle}>
+                  Comece por uma conversa.
+                </h2>
+              </Reveal>
+              <p className={styles.ctaBody}>
+                A avaliação é o primeiro passo de qualquer tratamento. Escolha
+                duas opções e a mensagem para a recepção sai pronta.
+              </p>
+            </div>
             <Agendar />
           </div>
         </div>

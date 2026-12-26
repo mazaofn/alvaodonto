@@ -28,11 +28,11 @@
 /* Nível 2 — títulos principais das seções maiores. */
 .h2Major {
   font-size: var(--text-h2-major);
-  max-width: 15ch;
+  max-width: 19ch;
   margin: 0;
   font-family: var(--font-display);
   color: var(--ink);
-  line-height: 1.04;
+  line-height: 1.1;
   font-weight: 420;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -51,21 +51,15 @@
 
 .split {
   display: grid;
-  gap: var(--space-m);
-  margin-bottom: var(--space-xl);
+  gap: var(--space-s);
+  margin-bottom: var(--space-l);
 }
 
 .standfirst {
   font-size: var(--text-lead);
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--ink-2);
-  max-width: 52ch;
-}
-
-.standfirstNarrow {
-  font-size: var(--text-lead);
-  max-width: 48ch;
-  margin: var(--space-m) 0 var(--space-2xl);
+  max-width: 58ch;
 }
 
 .standfirst a,
@@ -86,6 +80,7 @@
     grid-template-columns: 1.1fr 0.9fr;
     gap: var(--space-2xl);
     align-items: end;
+    margin-bottom: var(--space-xl);
   }
 }
 
@@ -162,18 +157,22 @@
 
 .heroGrid {
   display: grid;
-  gap: var(--space-xl);
+  gap: var(--space-l);
 }
 
 .heroTitle {
   font-size: var(--text-hero);
-  max-width: 12ch;
+}
+
+/* A virada da frase ganha a própria linha. */
+.heroTitle em {
+  display: block;
 }
 
 .lead {
   margin-top: var(--space-m);
   font-size: var(--text-lead);
-  max-width: 44ch;
+  max-width: 46ch;
 }
 
 .heroActions {
@@ -222,22 +221,20 @@
 @media (min-width: 56rem) {
   .heroGrid {
     grid-template-columns: 1.05fr 0.95fr;
-    gap: var(--space-2xl);
-    align-items: end;
+    gap: var(--space-xl);
+    align-items: center;
   }
   .heroCopy {
-    padding-bottom: var(--space-2xl);
-    /* Sobreposição editorial: o título avança sobre a borda da imagem. */
+    padding-block: var(--space-l) var(--space-xl);
     position: relative;
     z-index: 1;
-    margin-right: calc(-1 * var(--space-2xl));
   }
   /* A foto escapa do grid até a borda da janela. */
   .heroSide {
     margin-right: calc(-1 * var(--gutter) - max(0px, (100vw - var(--container)) / 2));
   }
   .heroFigure img {
-    height: clamp(34rem, 78vh, 50rem);
+    height: clamp(26rem, 66vh, 38rem);
     aspect-ratio: auto;
   }
 }
@@ -246,15 +243,12 @@
 
 .trio {
   display: grid;
-  gap: var(--space-xl);
-  border-top: 1px solid var(--line-strong);
-  padding-top: var(--space-xl);
+  gap: var(--space-l) var(--space-xl);
 }
 
 .trioItem {
   border-top: 2px solid var(--accent);
-  padding-top: var(--space-m);
-  max-width: 42ch;
+  padding-top: var(--space-s);
 }
 
 .trioItem h3 {
@@ -268,7 +262,6 @@
 @media (min-width: 56rem) {
   .trio {
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-xl);
   }
 }
 
@@ -282,7 +275,6 @@
 
 .interlude {
   position: relative;
-  padding-bottom: var(--space-2xl);
 }
 
 .interludeFigure {
@@ -292,8 +284,10 @@
 .interludeFigure img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  /* Pausa entre seções: faixa, não tela cheia. */
+  height: clamp(15rem, 29vw, 27rem);
   object-fit: cover;
+  object-position: 50% 42%;
   background: var(--surface-warm);
 }
 
@@ -306,13 +300,13 @@
 .interludeOverlap > div {
   background: var(--base);
   border-top: 2px solid var(--accent);
-  padding: var(--space-l) var(--space-l) var(--space-m);
-  max-width: 38rem;
+  padding: var(--space-m) var(--space-m) var(--space-l);
+  max-width: 34rem;
 }
 
 .interludeQuote {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.125rem);
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
   line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -325,18 +319,14 @@
 }
 
 @media (min-width: 56rem) {
-  .interludeFigure img {
-    aspect-ratio: 21 / 9;
+  /* A frase encosta na base da foto, sem abrir uma faixa vazia abaixo. */
+  .interludeOverlap {
+    position: absolute;
+    inset: auto 0 0;
+    margin-top: 0;
   }
   .interludeOverlap > div {
-    margin-left: var(--space-2xl);
-    padding: var(--space-xl) var(--space-xl) var(--space-l);
-  }
-}
-
-@media (max-width: 55.99rem) {
-  .interludeFigure img {
-    aspect-ratio: 4 / 3;
+    padding: var(--space-l);
   }
 }
 
@@ -353,14 +343,13 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-l);
   position: relative;
 }
 
 .step {
   position: relative;
-  padding-left: var(--space-xl);
-  padding-bottom: var(--space-l);
+  padding-left: var(--space-l);
+  padding-bottom: var(--space-m);
   border-left: 1px solid var(--accent-line);
 }
 
@@ -381,7 +370,7 @@
 }
 
 .stepName {
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   margin-bottom: var(--space-2xs);
 }
 
@@ -426,8 +415,8 @@
 
 .h2Signature {
   color: var(--on-dark);
-  font-size: clamp(2.5rem, 1.5rem + 4.5vw, 4.5rem);
-  max-width: 12ch;
+  font-size: clamp(2.1rem, 1.4rem + 2.9vw, 3.5rem);
+  max-width: 14ch;
 }
 
 .darkBody {
@@ -438,10 +427,10 @@
 
 .darkList {
   list-style: none;
-  margin: var(--space-l) 0 0;
+  margin: var(--space-m) 0 0;
   padding: 0;
   display: grid;
-  gap: var(--space-s);
+  gap: var(--space-2xs);
 }
 
 .darkList li {
@@ -511,21 +500,33 @@
     grid-template-columns: 0.95fr 1.05fr;
     gap: var(--space-2xl);
     align-items: center;
+    min-height: 34rem;
   }
-  /* A imagem rompe o alinhamento: sobe acima do bloco de texto. */
+  .dark {
+    padding-block: 0;
+  }
+  .darkGrid > :first-child {
+    padding-block: var(--section-space);
+  }
+  /* A foto acompanha a altura do texto e sangra em cima, embaixo e na borda. */
   .darkReveal {
-    margin-top: calc(-1 * var(--space-2xl));
-    position: relative;
-    z-index: 1;
+    align-self: stretch;
   }
-  /* …e escapa do grid até a borda da viewport. */
+  .darkReveal > div,
   .darkFigure {
+    height: 100%;
+  }
+  .darkReveal {
     margin-right: calc(
       -1 * var(--gutter) - max(0px, (100vw - var(--container)) / 2)
     );
   }
   .darkFigure img {
-    aspect-ratio: 3 / 4;
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: 50% 30%;
   }
 }
 
@@ -533,7 +534,7 @@
 
 .duo {
   display: grid;
-  gap: var(--space-xl);
+  gap: var(--space-m);
 }
 
 .duoFigure {
@@ -543,7 +544,7 @@
 .duoFigure img {
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   background: var(--surface-warm);
 }
@@ -555,14 +556,14 @@
     align-items: start;
   }
   .duoRevealMain img {
-    aspect-ratio: 16 / 11;
+    aspect-ratio: 16 / 9;
   }
   /* Quebra de grid: a segunda imagem invade a primeira, com recorte
      em cor de fundo — impressão sobre impressão, sem sombra. */
   .duoSecond {
     position: relative;
     z-index: 1;
-    margin-top: var(--space-3xl);
+    margin-top: var(--space-xl);
     margin-left: calc(-1 * var(--space-2xl) - var(--space-l));
   }
   .duoSecond img {
@@ -583,24 +584,23 @@
 }
 
 .front {
-  padding-block: var(--space-xl);
+  padding-block: var(--space-m);
   border-bottom: 1px solid var(--line);
   display: grid;
   gap: var(--space-2xs);
 }
 
-.front h3 {
-  margin-bottom: var(--space-2xs);
-}
-
 .front p {
   font-size: 1rem;
+  max-width: 66ch;
 }
 
 @media (min-width: 56rem) {
+  /* Mesmas colunas do cabeçalho da seção. */
   .front {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-l);
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-2xl);
+    padding-block: 1.25rem;
     align-items: baseline;
   }
 }
@@ -609,11 +609,11 @@
 
 .faqGrid {
   display: grid;
-  gap: var(--space-xl);
+  gap: var(--space-l);
 }
 
 .faqGrid .standfirst {
-  margin-top: var(--space-m);
+  margin-top: var(--space-s);
 }
 
 .faqList {
@@ -631,10 +631,10 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--space-m);
-  padding-block: var(--space-m);
+  padding-block: 1.125rem;
   cursor: pointer;
   font-family: var(--font-display);
-  font-size: 1.375rem;
+  font-size: 1.25rem;
   line-height: 1.25;
   color: var(--ink);
   list-style: none;
@@ -684,32 +684,92 @@
 /* ---------- 09 cta ---------- */
 
 .cta {
-  padding-block: var(--space-2xl) var(--section-space);
+  padding-block: calc(var(--section-space) * 0.4) var(--section-space);
 }
 
 .ctaPanel {
   background: var(--surface-sage);
   border-top: 2px solid var(--accent);
-  padding: var(--space-2xl) var(--space-l);
-  position: relative;
-  overflow: clip;
+  padding: var(--space-xl) var(--space-m);
 }
 
 .ctaTitle {
-  font-size: clamp(2.5rem, 1.6rem + 4vw, 4rem);
+  font-size: clamp(2.1rem, 1.4rem + 2.4vw, 3.25rem);
+}
+
+.ctaTopo {
+  display: grid;
+  gap: var(--space-s);
 }
 
 .ctaBody {
-  margin-top: var(--space-m);
   font-size: var(--text-lead);
+  line-height: 1.6;
   max-width: 48ch;
 }
 
 @media (min-width: 56rem) {
   .ctaPanel {
-    padding: var(--space-3xl) var(--space-2xl);
+    padding: var(--space-xl);
   }
-  .ctaTitle {
-    max-width: 14ch;
+  .ctaTopo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: end;
+  }
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 39.99rem) {
+  .heroFigure img {
+    aspect-ratio: 1;
+    object-position: 50% 80%;
+  }
+  /* Em foto pequena, a legenda sobreposta cobriria a cena. */
+  .darkCaption {
+    position: static;
+    max-width: none;
+    border-top: 0;
+    padding: var(--space-xs) 0 0;
+  }
+}
+
+/* ---------- tablet: aproveita a largura antes do layout de desktop ---------- */
+
+@media (min-width: 40rem) and (max-width: 55.99rem) {
+  .heroFigure img {
+    aspect-ratio: 16 / 9;
+    object-position: 50% 70%;
+  }
+  .trioItem {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: var(--space-l);
+  }
+  .journey {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-l);
+  }
+  .step,
+  .step:last-child {
+    padding: var(--space-s) 0 0;
+    border-left: none;
+    border-top: 1px solid var(--accent-line);
+  }
+  .stepDot {
+    left: 0;
+    top: -0.3125rem;
+  }
+  .darkFigure img {
+    aspect-ratio: 16 / 9;
+    object-position: 50% 30%;
+  }
+  .duo {
+    grid-template-columns: 1fr 1fr;
+  }
+  .front {
+    grid-template-columns: 2fr 3fr;
+    gap: var(--space-l);
   }
 }
