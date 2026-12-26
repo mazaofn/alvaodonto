@@ -26,28 +26,22 @@ export function SiteFooter() {
           <p className={styles.colTitle}>Atendimento</p>
           <p>Seg–Sex · 8h às 19h</p>
           <p>Sáb · 8h às 12h</p>
-          <p>
-            <a href="mailto:contato@alva.exemplo">contato@alva.exemplo</a>
-          </p>
-          <p>
-            <a href="https://wa.me/5511900000000" target="_blank" rel="noreferrer">
-              WhatsApp (11) 90000-0000
-            </a>
-          </p>
+          <p>contato@alva.exemplo</p>
+          <p className={styles.ilustrativo}>Dados ilustrativos</p>
         </div>
 
         <div className={styles.col}>
           <p className={styles.colTitle}>Visitar</p>
           <p>São Paulo · atendimento com hora marcada</p>
           <Link href="#agendar" className={styles.ctaLine}>
-            Agendar avaliação →
+            Agendar avaliação
           </Link>
         </div>
       </div>
 
       <div className={`container ${styles.base}`}>
         <p>© 2026 Alva Odontologia — conceito demonstrativo.</p>
-        <p className={styles.disclaimer}>
+        <p>
           Projeto demonstrativo fictício desenvolvido pela Zentrix Interactive.
         </p>
       </div>

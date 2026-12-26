@@ -31,9 +31,7 @@
 }
 
 .sub {
-  font-size: var(--text-label);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: var(--text-small);
   color: var(--ink-3);
 }
 
@@ -43,8 +41,7 @@
 }
 
 .link {
-  font-size: var(--text-small);
-  letter-spacing: 0.02em;
+  font-size: 1rem;
   color: var(--ink-2);
   text-decoration: none;
   padding-block: var(--space-2xs);
@@ -97,11 +94,6 @@
   display: grid;
   place-items: center;
   cursor: pointer;
-}
-
-.menuGlyph {
-  font-size: 1.5rem;
-  line-height: 1;
 }
 
 .mobile {

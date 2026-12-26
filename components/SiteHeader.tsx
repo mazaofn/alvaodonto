@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./SiteHeader.module.css";
 
 const NAV = [
@@ -14,18 +14,31 @@ const NAV = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const botao = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const fechar = () => setOpen(false);
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      fechar();
+      botao.current?.focus();
+    };
+    const larga = window.matchMedia("(min-width: 56rem)");
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", aoTeclar);
+    larga.addEventListener("change", fechar);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", aoTeclar);
+      larga.removeEventListener("change", fechar);
     };
-  }, [open ]);
+  }, [open]);
 
   return (
     <header className={styles.header}>
       <div className={`container ${styles.inner}`}>
-        <Link href="#topo" className={styles.brand} aria-label="Alva — início">
+        <Link href="#topo" className={styles.brand}>
           <span className={styles.wordmark}>Alva</span>
           <span className={styles.sub}>odontologia</span>
         </Link>
@@ -43,6 +56,7 @@ export function SiteHeader() {
             Agendar avaliação
           </Link>
           <button
+            ref={botao}
             type="button"
             className={styles.menuBtn}
             aria-expanded={open}
@@ -50,9 +64,9 @@ export function SiteHeader() {
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             onClick={() => setOpen((v) => !v)}
           >
-            <span aria-hidden="true" className={styles.menuGlyph}>
-              {open ? "×" : "≡"}
-            </span>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <path d={open ? "M5 5l14 14M19 5L5 19" : "M3 8h18M3 16h18"} />
+            </svg>
           </button>
         </div>
       </div>

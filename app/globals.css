@@ -14,7 +14,7 @@
   --step-3: 2.222rem;
   --step-4: 2.963rem;
   --step-5: 3.952rem;
-  --text-hero: clamp(3.3rem, 1.8rem + 6.5vw, 5.7rem);
+  --text-hero: clamp(3.1rem, 1.6rem + 6vw, 6rem);
   --text-h2: clamp(2rem, 1.25rem + 3vw, 3rem);
   --text-h2-major: clamp(2.1rem, 1.3rem + 3.4vw, 3.4rem);
   --text-h3: 1.25rem;
@@ -40,7 +40,7 @@
   --surface-sage: #eef0ea;
   --ink: #252824;
   --ink-2: #4d4c45;
-  --ink-3: #8b8578;
+  --ink-3: #6b6558;
   --line: #e0d7c5;
   --line-strong: #c9bfa9;
   --accent: #43584c;
@@ -66,10 +66,10 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* LAYOUT */
-  --container: 76rem;
+  --container: 84rem;
   --measure: 66ch;
   --gutter: clamp(1.25rem, 5vw, 2.5rem);
-  --section-space: clamp(4rem, 8vw, 6.5rem);
+  --section-space: clamp(4.5rem, 9vw, 8.5rem);
   --header-height: 4.5rem;
 }
 
@@ -104,6 +104,7 @@ main {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 h1,
