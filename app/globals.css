@@ -159,6 +159,23 @@ section[id] {
   border: 0;
 }
 
+a.sr-only:focus-visible {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: var(--space-s) var(--space-m);
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  position: fixed;
+  top: var(--space-s);
+  left: var(--space-s);
+  z-index: 100;
+  background: var(--ink);
+  color: var(--on-dark);
+  text-decoration: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

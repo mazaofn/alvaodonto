@@ -120,6 +120,7 @@ export default function AlvaPage() {
                   width={1000}
                   height={1400}
                   fetchPriority="high"
+                  decoding="async"
                 />
                 <figcaption className={styles.heroCaption}>
                   Luz natural, silêncio e tempo — a consulta começa no ambiente.

@@ -20,19 +20,40 @@ const instrument = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://alvaodonto.vercel.app/"),
   title: {
-    default: "Alva — Odontologia contemporânea",
-    template: "%s · Alva",
+    default: "ALVA — Odontologia contemporânea",
+    template: "%s · ALVA",
   },
   description:
-    "Clínica odontológica particular em São Paulo. Avaliação, diagnóstico, tratamento e acompanhamento — um cuidado que começa antes do sorriso.",
+    "Uma experiência digital contemporânea para uma marca de odontologia que combina cuidado, precisão e sofisticação. Projeto demonstrativo da Zentrix Interactive.",
+  publisher: "Zentrix Interactive",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Alva — Seu sorriso, cuidado por inteiro",
+    title: "ALVA — Odontologia contemporânea",
     description:
-      "Odontologia contemporânea: atendimento próximo, planejamento preciso e acompanhamento contínuo.",
-    type: "website",
-    siteName: "Alva",
+      "Uma experiência digital contemporânea para uma marca de odontologia que combina cuidado, precisão e sofisticação. Projeto demonstrativo da Zentrix Interactive.",
+    url: "https://alvaodonto.vercel.app/",
+    siteName: "Zentrix Interactive",
     locale: "pt_BR",
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "ALVA — Odontologia contemporânea",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ALVA — Odontologia contemporânea",
+    description:
+      "Uma experiência digital contemporânea para uma marca de odontologia que combina cuidado, precisão e sofisticação. Projeto demonstrativo da Zentrix Interactive.",
+    images: ["/opengraph-image"],
   },
   robots: { index: true, follow: true },
 };
@@ -59,6 +80,24 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "ALVA — Odontologia contemporânea",
+              url: "https://alvaodonto.vercel.app/",
+              inLanguage: "pt-BR",
+              description:
+                "Uma experiência digital contemporânea para uma marca de odontologia que combina cuidado, precisão e sofisticação. Projeto demonstrativo da Zentrix Interactive.",
+              publisher: {
+                "@type": "Organization",
+                name: "Zentrix Interactive",
+              },
+            }),
+          }}
+        />
       </body>
     </html>
   );
