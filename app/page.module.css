@@ -17,7 +17,14 @@
 }
 
 .sectionTight {
-  padding-block: calc(var(--section-space) * 0.7);
+  padding-block: calc(var(--section-space) * 0.8);
+}
+
+/* Fundo alternado: separa a seção das vizinhas em creme. */
+.tomAreia {
+  --line: #d8ccb6;
+  --line-strong: #bfb298;
+  background: var(--surface-warm);
 }
 
 .h2 {

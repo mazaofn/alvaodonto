@@ -145,7 +145,7 @@ export default function AlvaPage() {
 
       {/* 03 — TRATAMENTOS: ÍNDICE EDITORIAL */}
       <section
-        className={`${styles.sectionTight}`}
+        className={`${styles.sectionTight} ${styles.tomAreia}`}
         id="tratamentos"
         aria-labelledby="tratamentos-title"
       >
@@ -319,7 +319,7 @@ export default function AlvaPage() {
 
       {/* 07 — EQUIPE (FRENTES DE CUIDADO, SEM PERSONAS FALSAS) */}
       <section
-        className={styles.sectionTight}
+        className={`${styles.sectionTight} ${styles.tomAreia}`}
         id="equipe"
         aria-labelledby="equipe-title"
       >
